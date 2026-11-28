@@ -31,9 +31,9 @@ public class Archer extends ArenaCharacter {
         // Kör kraftskottet så att motståndarens HP uppdateras.
         powerShot(opponent);
         // Räknar ut hur mycket HP motståndaren faktiskt förlorade.
-        int newOpponentHealth = opponentHealth - opponent.getHealth();
+        int healthLoss = opponentHealth - opponent.getHealth();
 
         // Ger tillbaka texten som Battle kan skriva ut och visa i valrutan.
-        return getName() + " använde powershot och gjorde " + newOpponentHealth + " dmg.";
+        return getName() + " använde powershot och gjorde " + healthLoss + " dmg.";
     } // Slut på specialförmågan.
 } // Slut på klassen Archer.

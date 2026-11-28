@@ -23,9 +23,9 @@ public class Battle {
             // Kör den vanliga attack som hör till karaktären som agerar.
             actor.attack(opponent);
             // Räknar ut hur mycket HP motståndaren faktiskt förlorade.
-            int newHP = hp - opponent.getHealth();
+            int healthLoss = hp - opponent.getHealth();
             // Sätter ihop en beskrivning med båda namnen och den faktiska skadan.
-            actionMessage = (actor.getName() + " attackerade " + opponent.getName() + " och gjorde " + newHP + " skada");
+            actionMessage = (actor.getName() + " attackerade " + opponent.getName() + " och gjorde " + healthLoss + " skada");
         } else { // Körs när handlingen är SPECIAL.
             // Utför karaktärens egen specialförmåga och sparar beskrivningen den returnerar.
             actionMessage = actor.useSpecialAbility(opponent);
