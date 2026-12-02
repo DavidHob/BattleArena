@@ -67,7 +67,7 @@ public class ArenaCharacterTest {
     }
 
     @Test
-    void restoreingHealth2() {
+    void restoringHealth2() {
         Mage mage2 = new Mage("Test9");
         Healer healer1 = mage2;
 
