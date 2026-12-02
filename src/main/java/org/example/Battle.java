@@ -5,10 +5,7 @@ import java.util.Random;
 
 public class Battle {
 
-    public String executeAction(
-            ArenaCharacter actor,
-            ArenaCharacter opponent,
-            Action action) {
+    public String executeAction(ArenaCharacter actor, ArenaCharacter opponent, Action action) {
 
         String actionMessage;
 
@@ -28,11 +25,7 @@ public class Battle {
         return actionMessage;
     }
 
-    private void printActionResult(
-            ArenaCharacter actor,
-            ArenaCharacter opponent,
-            Action action,
-            String actionMessage) {
+    private void printActionResult(ArenaCharacter actor, ArenaCharacter opponent, Action action, String actionMessage) {
 
         System.out.println(actionMessage);
         System.out.println(actor.getName() + " valde:" + action);
@@ -40,17 +33,13 @@ public class Battle {
         System.out.println(opponent.getName() + " :" + opponent.getHealth());
     }
 
-    public boolean isOver(
-            ArenaCharacter player,
-            ArenaCharacter computer) {
+    public boolean isOver(ArenaCharacter player, ArenaCharacter computer) {
 
         return player.isDefeated() || computer.isDefeated();
     }
 
     // Anropas när matchen är slut.
-    public ArenaCharacter getWinner(
-            ArenaCharacter player,
-            ArenaCharacter computer) {
+    public ArenaCharacter getWinner(ArenaCharacter player, ArenaCharacter computer) {
 
         if (player.isDefeated()) {
             return computer;
@@ -69,10 +58,7 @@ public class Battle {
         return Action.SPECIAL;
     }
 
-    private String askPlayerAction(
-            ArenaCharacter player,
-            ArenaCharacter computer,
-            String lastComputerAction) {
+    private String askPlayerAction(ArenaCharacter player, ArenaCharacter computer, String lastComputerAction) {
 
         return JOptionPane.showInputDialog(
                 lastComputerAction
@@ -84,15 +70,12 @@ public class Battle {
         );
     }
 
-    private String playComputerTurn(
-            ArenaCharacter computer,
-            ArenaCharacter player) {
+    private String playComputerTurn(ArenaCharacter computer, ArenaCharacter player) {
 
         Action computerAction = chooseComputerAction();
 
         // Utan tillräcklig mana används en vanlig attack.
-        if (computerAction == Action.SPECIAL
-                && !computer.trySpendMana()) {
+        if (computerAction == Action.SPECIAL && !computer.trySpendMana()) {
             computerAction = Action.ATTACK;
         }
 
@@ -107,8 +90,7 @@ public class Battle {
         String lastComputerAction = "";
 
         while (!isOver(player, computer)) {
-            String actionChoice =
-                    askPlayerAction(player, computer, lastComputerAction);
+            String actionChoice = askPlayerAction(player, computer, lastComputerAction);
 
             if (actionChoice == null) {
                 return null;
@@ -118,8 +100,7 @@ public class Battle {
                 executeAction(player, computer, Action.ATTACK);
             } else if (actionChoice.equals("2")) {
                 if (!player.trySpendMana()) {
-                    JOptionPane.showMessageDialog(
-                            null, "Du måste ha 20 mana");
+                    JOptionPane.showMessageDialog(null, "Du måste ha 20 mana");
                     continue;
                 }
 

@@ -16,8 +16,7 @@ public class MatchServer {
                 Socket clientSocket = serverSocket.accept();
 
                 // Klienttråden låter huvudtråden ta emot fler anslutningar.
-                Thread clientThread =
-                        new Thread(() -> handleClient(clientSocket));
+                Thread clientThread = new Thread(() -> handleClient(clientSocket));
                 clientThread.start();
             }
         } catch (IOException e) {
@@ -27,8 +26,7 @@ public class MatchServer {
 
     private static void handleClient(Socket clientSocket) {
         try (clientSocket) {
-            DataInputStream input =
-                    new DataInputStream(clientSocket.getInputStream());
+            DataInputStream input = new DataInputStream(clientSocket.getInputStream());
 
             String matchResult = input.readUTF();
             System.out.println("Servern tog emot: " + matchResult);

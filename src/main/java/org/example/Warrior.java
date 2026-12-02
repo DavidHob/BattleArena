@@ -20,9 +20,7 @@ public class Warrior extends ArenaCharacter {
     @Override
     public void takeDamage(int amount) {
         if (defending) {
-            // Heltalsdivision avrundar nedåt vid positiv, udda skada.
             amount = amount / 2;
-
             // Skölden skyddar bara mot en träff.
             defending = false;
         }

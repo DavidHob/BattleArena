@@ -29,8 +29,7 @@ public class Main {
                 return;
             }
 
-            String characterChoice = JOptionPane.showInputDialog(
-                    "Välj karaktär:\n1. Warrior\n2. Mage\n3. Archer");
+            String characterChoice = JOptionPane.showInputDialog("Välj karaktär:\n1. Warrior\n2. Mage\n3. Archer");
 
             if (characterChoice == null) {
                 return;
@@ -39,16 +38,13 @@ public class Main {
             ArenaCharacter player;
 
             try {
-                player = CharacterFactory.createCharacter(
-                        playerName, characterChoice);
+                player = CharacterFactory.createCharacter(playerName, characterChoice);
             } catch (IllegalArgumentException e) {
-                JOptionPane.showMessageDialog(
-                        null, "Fel input - välj mellan 1-3");
+                JOptionPane.showMessageDialog(null, "Fel input - välj mellan 1-3");
                 continue;
             }
 
-            ArenaCharacter computer =
-                    CharacterFactory.createRandomCharacter("Datorn");
+            ArenaCharacter computer = CharacterFactory.createRandomCharacter("Datorn");
 
             Battle battle = new Battle();
             ArenaCharacter matchWinner = battle.play(player, computer);
@@ -58,10 +54,10 @@ public class Main {
                 return;
             }
 
-            String matchResult = "Spelare: " + player.getName()
-                    + " | Vinnare: " + matchWinner.getName();
+            String matchResult = "Spelare: " + player.getName() + " | Vinnare: " + matchWinner.getName();
 
             MatchClient client = new MatchClient();
+
             client.sendResult(matchResult);
         }
     }
@@ -70,8 +66,9 @@ public class Main {
         String playerName = JOptionPane.showInputDialog("Vad vill du heta?");
 
         while (playerName != null && playerName.isBlank()) {
-            JOptionPane.showMessageDialog(
-                    null, "Du skrev inget namn försök igen.");
+
+            JOptionPane.showMessageDialog(null, "Du skrev inget namn försök igen.");
+
             playerName = JOptionPane.showInputDialog("Vad vill du heta?");
         }
 
